@@ -1,0 +1,44 @@
+baseURL = 'https://uvmfanatic.org/'
+locale = 'en-us'
+title = 'uvm_fanatic'
+theme = 'PaperMod'
+
+[params]
+  defaultTheme = 'auto'
+  mainSections = ['papers', 'articles', 'code']
+  description = 'Independent technical papers on UVM, SystemVerilog, and the art of design verification.'
+
+[params.homeInfoParams]
+  Content = '// UVM without the hand-waving.'
+
+[menu]
+  [[menu.main]]
+    name = 'Papers'
+    pageRef = '/papers'
+    weight = 10
+
+  [[menu.main]]
+    name = 'Articles'
+    pageRef = '/articles'
+    weight = 20
+
+  [[menu.main]]
+    name = 'Code'
+    pageRef = '/code'
+    weight = 30
+
+  [[menu.main]]
+    name = 'About'
+    pageRef = '/about'
+    weight = 40
+
+  [[menu.main]]
+    name = 'Search'
+    pageRef = '/search'
+    weight = 50
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+[markup.highlight]
+  style = 'monokai'

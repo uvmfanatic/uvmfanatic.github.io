@@ -1,0 +1,24 @@
+<section class="publication-intro">
+    <h1>{{ partial "wordmark.html" . }}</h1>
+    <p class="publication-tagline">{{ site.Params.homeInfoParams.Content }}</p>
+    <div class="publication-code">
+        {{- highlight `class uvm_fanatic extends uvm_object;
+
+  constraint conventional_wisdom_c {
+    // Intentionally left empty.
+  }
+
+endclass` "systemverilog" "" -}}
+    </div>
+    <p class="publication-description">{{ site.Params.description }}</p>
+</section>
+<nav class="publication-sections" aria-label="Publication sections">
+    {{- range site.Params.mainSections }}
+    {{- with site.GetPage . }}
+    <a href="{{ .RelPermalink }}">
+        <strong>{{ .Title }} <span aria-hidden="true">↗</span></strong>
+        <span>{{ .Description }}</span>
+    </a>
+    {{- end }}
+    {{- end }}
+</nav>

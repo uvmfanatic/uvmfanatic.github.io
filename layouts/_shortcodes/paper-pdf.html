@@ -1,0 +1,6 @@
+{{- $path := .Get 0 -}}
+{{- with .Page.Resources.GetMatch $path -}}
+<a class="paper-download" href="{{ .RelPermalink }}" download>Download PDF</a>
+{{- else -}}
+{{- errorf "paper-pdf: %q was not found in the page bundle at %s" $path .Position -}}
+{{- end -}}

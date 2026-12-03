@@ -1,0 +1,102 @@
+:root {
+    --brand-blue: #245cc5;
+    --brand-orange: #ad490c;
+    --brand-green: #267244;
+    --brand-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+    --brand-blue: #89b4ff;
+    --brand-orange: #ffad75;
+    --brand-green: #89d3a1;
+}
+
+.header {
+    border-bottom: 1px solid var(--border);
+}
+
+.wordmark {
+    font-family: var(--brand-mono);
+    letter-spacing: -0.045em;
+}
+
+.wordmark span:first-child {
+    color: var(--brand-blue);
+}
+
+.wordmark span:last-child {
+    color: var(--brand-orange);
+}
+
+.publication-intro {
+    padding: clamp(3rem, 9vw, 6rem) 0 clamp(2.5rem, 7vw, 4rem);
+}
+
+.publication-intro h1 {
+    font-size: clamp(1.875rem, 8vw, 4.75rem);
+    line-height: 1.1;
+}
+
+.publication-tagline {
+    color: var(--brand-green);
+    font-family: var(--brand-mono);
+    font-size: clamp(0.875rem, 2.6vw, 1.125rem);
+    margin-top: 1rem;
+}
+
+.publication-code {
+    margin-top: 1.5rem;
+    max-width: 48ch;
+    font: clamp(0.75rem, 2.5vw, 0.95rem)/1.6 var(--brand-mono);
+}
+
+.publication-code pre {
+    border-radius: var(--radius);
+    overflow-x: auto;
+    padding: 0.875rem 1rem;
+}
+
+.publication-description {
+    color: var(--secondary);
+    margin-top: 1.25rem;
+    max-width: 46ch;
+}
+
+.publication-sections {
+    border-top: 1px solid var(--border);
+    display: grid;
+    gap: 1rem 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 3rem;
+    padding-top: 1.25rem;
+}
+
+.publication-sections a {
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+    line-height: 1.5;
+}
+
+.publication-sections a > span {
+    color: var(--secondary);
+    font-size: 0.875rem;
+}
+
+.publication-sections a:hover strong,
+.publication-sections a:focus-visible strong {
+    color: var(--brand-blue);
+    text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+    .publication-sections {
+        grid-template-columns: 1fr;
+    }
+
+    .header .menu {
+        flex-wrap: wrap;
+        line-height: 2.25;
+        white-space: normal;
+    }
+}
